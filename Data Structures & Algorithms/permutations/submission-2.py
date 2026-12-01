@@ -1,0 +1,15 @@
+class Solution:
+    def permute(self, nums: List[int]) -> List[List[int]]:
+        if len(nums) == 0:
+            return [[]]
+
+        perms = self.permute(nums[1:])
+        ans = []
+
+        for p in perms:
+            for i in range(len(nums)):
+                pcopy = p.copy()
+                pcopy.insert(i, nums[0])
+                ans.append(pcopy)
+
+        return ans
